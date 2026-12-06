@@ -5,7 +5,7 @@ go 1.26.11
 require (
 	github.com/alecthomas/chroma/v3 v3.1.0
 	github.com/modelcontextprotocol/go-sdk v1.8.0
-	github.com/yuin/goldmark/v2 v2.1.15
+	github.com/yuin/goldmark/v2 v2.1.16
 	golang.org/x/term v0.48.0
 )
 
