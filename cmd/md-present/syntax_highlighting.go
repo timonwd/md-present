@@ -3,10 +3,10 @@ package main
 import (
 	"io"
 
-	"github.com/alecthomas/chroma/v2"
-	chromahtml "github.com/alecthomas/chroma/v2/formatters/html"
-	"github.com/alecthomas/chroma/v2/lexers"
-	"github.com/alecthomas/chroma/v2/styles"
+	"github.com/alecthomas/chroma/v3"
+	chromahtml "github.com/alecthomas/chroma/v3/formatters/html"
+	"github.com/alecthomas/chroma/v3/lexers"
+	"github.com/alecthomas/chroma/v3/styles"
 	"github.com/yuin/goldmark/v2/ast"
 	"github.com/yuin/goldmark/v2/renderer"
 	goldmarkhtml "github.com/yuin/goldmark/v2/renderer/html"
@@ -59,7 +59,7 @@ func (r *syntaxHighlightingRenderer) renderCodeBlock(
 		return ast.WalkSkipChildren, nil
 	}
 
-	iterator, err := chroma.Coalesce(lexer).Tokenise(nil, string(block.Value.Bytes(source)))
+	iterator, err := chroma.Coalesce(lexer).Tokenise(string(block.Value.Bytes(source)))
 	if err != nil {
 		renderPlainFencedCodeBlock(w, source, block, language)
 		return ast.WalkSkipChildren, nil
