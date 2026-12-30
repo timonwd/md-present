@@ -1,6 +1,6 @@
 module github.com/timonwd/md-present
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/alecthomas/chroma/v3 v3.1.0
